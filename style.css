@@ -1,0 +1,103 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, Arial, Helvetica, sans-serif;
+}
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #00b4db;
+  background: -webkit-linear-gradient(to right, #0029b0, #0080db);
+  background: linear-gradient(to right, #0029b0, #0080db);
+  padding: 10px;
+}
+.container {
+  padding: 15px;
+  background: #fafafa;
+  border-radius: 10px;
+  box-shadow: 0 5px 25px rgba(22, 22, 22, 0.5);
+  width: 100%;
+  max-width: 450px;
+}
+.container form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.container form :where(input, button) {
+  flex-grow: 1;
+  flex-shrink: 0;
+  padding: 0.5em;
+  font-size: 16px;
+  transition: 0.3s;
+}
+.container form input {
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  outline: none;
+}
+.container form input:focus {
+  border-color: #0029b0;
+  box-shadow: 0 0 5px #0029b0;
+}
+.container button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: #0080db;
+  padding: 0.5em;
+  font-size: 16px;
+  transition: 0.3s;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.container button:hover {
+  background: #0037db;
+  color: #fafafa;
+}
+.container .word-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 15px 0;
+}
+.container .word-info h2 {
+  font-size: 32px;
+  font-weight: 500;
+}
+.container .word-info p {
+  color: #888;
+}
+.container .blockquote {
+  border-left: 5px solid #0080db;
+  padding-left: 10px;
+  margin-top: 15px;
+}
+.container .blockquote h3 {
+  font-weight: 500;
+}
+.container h1 {
+  margin-bottom: 10px;
+}
+.container .word-details {
+  display: none;
+}
+.container .word-details.active {
+  display: block;
+}
+.errTxt {
+  color: #c62132;
+  font-size: 18px;
+  font-weight: 500;
+  margin-top: 10px;
+}
+.errTxt:empty {
+  margin-top: 0;
+}

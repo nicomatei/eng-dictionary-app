@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Dictionary App</title>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Dictionary</h1>
+      <form action="#" class="search-box" id="search-box">
+        <input
+          type="text"
+          name="search-box"
+          id="search-input"
+          placeholder="Search a word"
+        />
+        <button type="submit">🔎</button>
+      </form>
+      <p class="errTxt"></p>
+      <div class="word-details">
+        <div class="word-info">
+          <div class="world-name">
+            <h2 id="word-txt">play</h2>
+            <p>
+              <span id="type-txt">noun</span>
+              <span id="phonetic-txt">plei</span>
+            </p>
+          </div>
+          <button type="button" id="sound-btn">🔊</button>
+        </div>
+        <p class="definition" id="definition-txt">
+          Activity for amusement only, especially among the young.
+        </p>
+        <div class="blockquote" id="example-elem">
+          <h3>Examples</h3>
+          <p>Children learn through play.</p>
+        </div>
+        <div class="blockquote" id="synonyms-elem">
+          <h3>Synonyms</h3>
+          <p>play</p>
+        </div>
+        <div class="blockquote" id="antonyms-elem">
+          <h3>Antonyms</h3>
+          <p>some word</p>
+        </div>
+      </div>
+    </div>
+    <audio src="" id="audio-elem"></audio>
+    <script>
+      const searchBox = document.getElementById("search-box");
+      const searchInput = document.getElementById("search-input");
+      const wordTxt = document.getElementById("word-txt");
+      const typeTxt = document.getElementById("type-txt");
+      const phoneticTxt = document.getElementById("phonetic-txt");
+      const soundBtn = document.getElementById("sound-btn");
+      const definitionTxt = document.getElementById("definition-txt");
+      const exampleElem = document.getElementById("example-elem");
+      const synonymsElem = document.getElementById("synonyms-elem");
+      const antonymsElem = document.getElementById("antonyms-elem");
+      const audio = new Audio();
+      const wordDetailsElem = document.querySelector(".word-details");
+      const errTxt = document.querySelector(".errTxt");
+
+      async function getWordDetails(word) {
+        const res = await fetch(
+          `https://api.dictionaryapi.dev/api/v2/entries/en/${word}`
+        );
+        const data = await res.json();
+        const wordData = data[0];
+        console.warn(wordData);
+        const phonetics = wordData.phonetics || [];
+
+        let phoneticTxt = "",
+          phoneticAudio = "";
+
+        for (const phonetic of phonetics) {
+          if (phonetic.text && !phoneticTxt) phoneticTxt = phonetic.text;
+          if (phonetic.audio && !phoneticAudio) phoneticAudio = phonetic.audio;
+          if (phoneticTxt && phoneticAudio) break;
+        }
+
+        const meaning = wordData.meanings[0];
+
+        return {
+          word: word.toLowerCase(),
+          phonetics: {
+            text: phoneticTxt,
+            audio: phoneticAudio,
+          },
+          speechPart: meaning.partOfSpeech,
+          definition: meaning.definitions[0].definition,
+          synonyms: meaning.synonyms,
+          antonyms: meaning.antonyms,
+          example: meaning.definitions[0].example || "",
+        };
+      }
+      searchBox.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (searchInput.value.trim() == "") {
+          errTxt.textContent = "Please Enter a Word";
+        } else {
+          errTxt.textContent = "";
+          wordDetailsElem.classList.remove("active");
+          try {
+            const wordDetails = await getWordDetails(searchInput.value);
+            console.warn(wordDetails);
+            wordTxt.textContent = wordDetails.word;
+            typeTxt.textContent = wordDetails.speechPart;
+            phoneticTxt.textContent = wordDetails.phonetics.text;
+            audio.src = wordDetails.phonetics.audio;
+            definitionTxt.textContent = wordDetails.definition;
+            exampleElem.querySelector("p").textContent = wordDetails.example;
+            synonymsElem.querySelector("p").textContent =
+              wordDetails.synonyms.join(", ");
+            antonymsElem.querySelector("p").textContent =
+              wordDetails.antonyms.join(", ");
+            exampleElem.style.display =
+              wordDetails.example == "" ? "none" : "block";
+            synonymsElem.style.display =
+              wordDetails.synonyms.lenght == 0 ? "none" : "block";
+            antonymsElem.style.display =
+              wordDetails.antonyms.lenght == 0 ? "none" : "block";
+            wordDetailsElem.classList.add("active");
+          } catch (err) {
+            console.warn(err);
+            errTxt.textContent = "Word Not Found";
+          }
+        }
+      });
+      soundBtn.addEventListener("click", () => {
+        audio.play();
+      });
+    </script>
+  </body>
+</html>
